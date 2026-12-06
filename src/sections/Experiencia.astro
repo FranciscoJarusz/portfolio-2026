@@ -75,7 +75,7 @@ import experiencia from '@/data/experiencia.json';
         </h2>
 
         {
-            experiencia.map((item, i) => {
+            [...experiencia].reverse().map((item, i) => {
                 const arriba = i % 2 !== 0;
                 const primero = i === 0;
                 const ultimo = i === experiencia.length - 1;
