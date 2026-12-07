@@ -104,6 +104,12 @@ const persona = {
         />
 
         <title>{titulo}</title>
+
+        {
+            import.meta.env.PROD && (
+                <script is:inline defer src="/_vercel/insights/script.js" />
+            )
+        }
     </head>
 
     <body class="min-h-svh">
