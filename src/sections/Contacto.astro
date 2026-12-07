@@ -72,9 +72,7 @@ const campos = [
                                 {red.icono ? (
                                     <IconoRed nombre={red.icono} />
                                 ) : (
-                                    <>
-                                        <RollText text={red.nombre} />
-                                    </>
+                                    <RollText text={red.nombre} />
                                 )}
                             </a>
                         </li>
@@ -185,7 +183,7 @@ const campos = [
 
                     <button
                         type="submit"
-                        class="cursor-pointer ml-auto text-md font-bold py-2 px-7 uppercase text-black bg-orange border-2 border-black shadow-brutal-sm rounded-button bg-clip-padding hover:scale-102 active:scale-97 active:shadow-none transition-all duration-300 disabled:pointer-events-none disabled:opacity-60"
+                        class="cursor-pointer ml-auto font-bold py-2 px-7 uppercase text-black bg-orange border-2 border-black shadow-brutal-sm rounded-button bg-clip-padding hover:scale-102 active:scale-97 active:shadow-none transition-all duration-300 disabled:pointer-events-none disabled:opacity-60"
                     >
                         <span data-texto-listo><RollText text="Enviar" /></span>
                         <span data-texto-enviando hidden>Enviando...</span>
@@ -512,9 +510,9 @@ const campos = [
             })
                 .fromTo(
                     redes,
-                    { autoAlpha: 0, scale: 0 },
+                    { opacity: 0, scale: 0 },
                     {
-                        autoAlpha: 1,
+                        opacity: 1,
                         scale: 1,
                         duration: 0.5,
                         ease: 'back.out(2.5)',
@@ -524,8 +522,8 @@ const campos = [
                 )
                 .fromTo(
                     email,
-                    { autoAlpha: 0, y: 40 },
-                    { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+                    { opacity: 0, y: 40 },
+                    { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
                     0.4
                 );
 
@@ -534,9 +532,9 @@ const campos = [
             })
                 .fromTo(
                     formulario,
-                    { autoAlpha: 0, y: 100, rotation: 2 },
+                    { opacity: 0, y: 100, rotation: 2 },
                     {
-                        autoAlpha: 1,
+                        opacity: 1,
                         y: 0,
                         rotation: 0,
                         duration: 1,
@@ -547,9 +545,9 @@ const campos = [
                     formulario.querySelectorAll(
                         ':scope > .grid > div, :scope > .flex'
                     ),
-                    { autoAlpha: 0, y: 24 },
+                    { opacity: 0, y: 24 },
                     {
-                        autoAlpha: 1,
+                        opacity: 1,
                         y: 0,
                         duration: 0.6,
                         ease: 'power3.out',

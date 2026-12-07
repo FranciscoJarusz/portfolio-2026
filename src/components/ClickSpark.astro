@@ -29,9 +29,8 @@ const {
 <slot />
 
 <script>
-    const canvas = document.querySelector<HTMLCanvasElement>(
-        '[data-click-spark]'
-    );
+    const canvas =
+        document.querySelector<HTMLCanvasElement>('[data-click-spark]');
     const ctx = canvas?.getContext('2d');
 
     if (canvas && ctx) {
@@ -85,7 +84,10 @@ const {
                 ctx.strokeStyle = color;
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(chispa.x + distancia * cos, chispa.y + distancia * sin);
+                ctx.moveTo(
+                    chispa.x + distancia * cos,
+                    chispa.y + distancia * sin
+                );
                 ctx.lineTo(
                     chispa.x + (distancia + largo) * cos,
                     chispa.y + (distancia + largo) * sin
@@ -98,7 +100,10 @@ const {
             raf = chispas.length ? requestAnimationFrame(dibujar) : null;
         };
 
+        const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+
         document.addEventListener('click', (evento) => {
+            if (reducido.matches) return;
             const inicio = performance.now();
 
             for (let i = 0; i < count; i++) {

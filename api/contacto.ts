@@ -8,7 +8,10 @@ const texto = (valor: unknown, max: number) =>
     typeof valor === 'string' ? valor.trim().slice(0, max) : '';
 
 const unaLinea = (valor: string) =>
-    valor.replace(/[\r\n\t]+/g, ' ').replace(/["<>]/g, '').trim();
+    valor
+        .replace(/[\r\n\t]+/g, ' ')
+        .replace(/["<>]/g, '')
+        .trim();
 
 const mismoOrigen = (request: Request) => {
     const origen = request.headers.get('origin');
@@ -108,7 +111,10 @@ export async function POST(request: Request) {
 
     const token = texto(datos.turnstile, 2048);
     if (!token || !(await esHumano(token, secreto, ip))) {
-        return Response.json({ error: 'Verificación fallida' }, { status: 403 });
+        return Response.json(
+            { error: 'Verificación fallida' },
+            { status: 403 }
+        );
     }
 
     const resend = new Resend(clave);

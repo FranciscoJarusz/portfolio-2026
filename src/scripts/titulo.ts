@@ -22,7 +22,10 @@ const posiciones = (el: HTMLElement) => {
     return rects;
 };
 
-export const partirLetras = (titulo: HTMLElement, mascaras?: gsap.TweenVars) => {
+export const partirLetras = (
+    titulo: HTMLElement,
+    mascaras?: gsap.TweenVars
+) => {
     const antes = posiciones(titulo);
 
     gsap.set(titulo, { height: titulo.getBoundingClientRect().height });

@@ -6,7 +6,7 @@ import experiencia from '@/data/experiencia.json';
     id="experiencia"
     data-accent="yellow"
     data-timeline
-    class="relative pt-[calc(2.5rem+var(--header-h,88px))] pb-16 lg:h-dvh lg:overflow-hidden lg:pb-10"
+    class="relative pt-[calc(2.5rem+var(--header-h,88px))] pb-16 lg:h-dvh lg:overflow-clip lg:pb-10"
 >
     <div
         data-timeline-deco
@@ -57,14 +57,21 @@ import experiencia from '@/data/experiencia.json';
         <span
             data-timeline-line
             aria-hidden="true"
-            class="absolute top-1/2 right-0 left-0 -mt-0.5 h-1 bg-black max-lg:hidden"></span>
+            class="absolute top-1/2 right-0 left-0 -mt-0.5 h-1 bg-black max-lg:hidden"
+        ></span>
 
         <div
             data-timeline-arrow
             aria-hidden="true"
             class="border-3 shadow-brutal-sm absolute top-1/2 -mt-5 right-120 grid size-10 place-items-center rounded-full border-black bg-white max-lg:hidden"
         >
-            <img src="/arrow.svg" alt="" width="185" height="184" class="h-3.5 w-3.5" />
+            <img
+                src="/arrow.svg"
+                alt=""
+                width="185"
+                height="184"
+                class="h-3.5 w-3.5"
+            />
         </div>
 
         <h2
@@ -101,7 +108,9 @@ import experiencia from '@/data/experiencia.json';
                             aria-hidden="true"
                             class:list={[
                                 'absolute top-10 left-4.5 h-1 w-7.5 bg-black lg:left-1/2 lg:-ml-0.5 lg:h-12 lg:w-1',
-                                arriba ? 'lg:top-auto lg:bottom-1/2' : 'lg:top-1/2',
+                                arriba
+                                    ? 'lg:top-auto lg:bottom-1/2'
+                                    : 'lg:top-1/2',
                             ]}
                         />
 
@@ -121,9 +130,7 @@ import experiencia from '@/data/experiencia.json';
                         >
                             <div
                                 data-timeline-card
-                                class="border-3 shadow-brutal rounded-3xl border-black p-7 flex flex-col gap-3.5"
-                                style={`background-color:${item.color};color:${item.colorTexto}`}
-                                data-base={item.color}
+                                class="border-3 shadow-brutal rounded-3xl border-black bg-white text-black p-7 flex flex-col gap-3.5"
                                 data-activo={item.colorActivo}
                             >
                                 <div class="flex flex-col gap-1.5">
@@ -131,14 +138,13 @@ import experiencia from '@/data/experiencia.json';
                                         <h3 class="font-bricolage text-3xl max-w-sm font-bold">
                                             {item.cargo}
                                         </h3>
-                                        {item.link && (
+                                        {item.url && (
                                             <a
                                                 href={item.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 aria-label={`Ver ${item.empresa}`}
-                                                class="border-3 p-2 shadow-brutal [--brutal-offset:2px] group grid shrink-0 place-items-center rounded-button border-black transition-all duration-300 active:scale-95 active:shadow-none bg-clip-padding"
-                                                style={`color:${item.colorBoton};background-color:${item.color}`}
+                                                class="border-3 p-2 shadow-brutal [--brutal-offset:2px] group grid shrink-0 place-items-center rounded-button border-black transition-all duration-300 active:scale-95 active:shadow-none bg-white bg-clip-padding"
                                             >
                                                 <img
                                                     src="/arrow.svg"
@@ -148,12 +154,12 @@ import experiencia from '@/data/experiencia.json';
                                                     class="w-3 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
                                                 />
                                             </a>
-                                        )}{' '}
+                                        )}
                                     </div>
                                     <p class="text-lg">{item.empresa}</p>
                                     <p class="text-sm opacity-75">
                                         {item.fecha}
-                                    </p>{' '}
+                                    </p>
                                 </div>
                                 <p
                                     class="text-sm"
@@ -187,7 +193,7 @@ import experiencia from '@/data/experiencia.json';
 <script>
     import gsap from 'gsap';
     import ScrollTrigger from 'gsap/ScrollTrigger';
-    import '@/scripts/lenis';
+    import lenis from '@/scripts/lenis';
     import { animarTitulo } from '@/scripts/titulo';
 
     gsap.registerPlugin(ScrollTrigger);
@@ -221,10 +227,12 @@ import experiencia from '@/data/experiencia.json';
 
         let ctx: gsap.Context | undefined;
         let ancho = window.innerWidth;
+        let mostrarItem: ((item: HTMLElement) => void) | undefined;
 
         const build = () => {
             ctx?.revert();
             ctx = undefined;
+            mostrarItem = undefined;
 
             if (window.innerWidth < 1024) {
                 buildMovil();
@@ -368,7 +376,7 @@ import experiencia from '@/data/experiencia.json';
                     );
 
                     const activo = card.dataset.activo;
-                    const base = card.dataset.base;
+                    const base = getComputedStyle(card).backgroundColor;
                     if (activo && base) {
                         tl.fromTo(
                             [card, dot],
@@ -410,7 +418,7 @@ import experiencia from '@/data/experiencia.json';
                     }
                 };
 
-                ScrollTrigger.create({
+                const pin = ScrollTrigger.create({
                     trigger: section,
                     start: 'top top',
                     end: `+=${largoPin}`,
@@ -418,6 +426,28 @@ import experiencia from '@/data/experiencia.json';
                     onUpdate: aplicar,
                     onRefresh: aplicar,
                 });
+
+                // Inversa de dibujado(): el scroll en el que la tarjeta ya terminó de aparecer
+                mostrarItem = (item) => {
+                    const index = items.indexOf(item);
+                    if (index < 0) return;
+
+                    const momento = centros[index] + DELAY_CARD + CARD;
+                    const scroll =
+                        momento <= punta + RAMPA
+                            ? ((momento - inicio) * RAMPA) /
+                              (punta - inicio + RAMPA)
+                            : momento - punta;
+
+                    lenis.scrollTo(
+                        pin.start + gsap.utils.clamp(0, largoPin, scroll),
+                        {
+                            immediate: matchMedia(
+                                '(prefers-reduced-motion: reduce)'
+                            ).matches,
+                        }
+                    );
+                };
 
                 if (title) {
                     animarTitulo(title, { trigger: section, start: 'top 70%' });
@@ -481,14 +511,21 @@ import experiencia from '@/data/experiencia.json';
                         )
                         .fromTo(
                             card,
-                            { autoAlpha: 0 },
-                            { autoAlpha: 1, duration: 0.4, ease: 'power2.out' }
+                            { opacity: 0 },
+                            { opacity: 1, duration: 0.4, ease: 'power2.out' }
                         );
                 });
             }, section);
         };
 
         build();
+
+        section.addEventListener('focusin', (evento) => {
+            const item = (evento.target as Element).closest<HTMLElement>(
+                '[data-timeline-item]'
+            );
+            if (item) mostrarItem?.(item);
+        });
 
         let pendiente: number | undefined;
         window.addEventListener('resize', () => {

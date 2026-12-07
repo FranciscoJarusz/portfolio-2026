@@ -30,7 +30,10 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
                     imagenes[`/src/assets/projects/${item.imagen}`]?.default;
 
                 return (
-                    <article data-proyecto class="border-3 shadow-brutal flex flex-col overflow-hidden rounded-3xl border-black bg-white">
+                    <article
+                        data-proyecto
+                        class="border-3 shadow-brutal flex flex-col overflow-hidden rounded-3xl border-black bg-white"
+                    >
                         <a
                             href={item.url}
                             target="_blank"
@@ -59,6 +62,7 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
                                 <h3 class="font-bricolage text-2xl font-bold sm:text-3xl">
                                     {item.nombre}
                                 </h3>
+                                <p class="text-sm opacity-75">{item.fecha}</p>
                             </div>
 
                             <p class="text-sm" set:html={item.descripcion} />
@@ -74,7 +78,7 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
 
                                 <a
                                     href={item.url}
-                                    class="text-md inline-flex w-fit items-center gap-4 text-black transition-all duration-300 active:scale-97"
+                                    class="inline-flex w-fit items-center gap-4 text-black transition-all duration-300 active:scale-97"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -101,7 +105,9 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
 
     const section = document.querySelector<HTMLElement>('#proyectos');
     const next = document.querySelector<HTMLElement>('#sobre-mi');
-    const titulo = document.querySelector<HTMLElement>('[data-proyectos-title]');
+    const titulo = document.querySelector<HTMLElement>(
+        '[data-proyectos-title]'
+    );
     const cards = gsap.utils.toArray<HTMLElement>('[data-proyecto]');
 
     gsap.matchMedia().add(
@@ -119,7 +125,7 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
             }
 
             gsap.set(cards, {
-                autoAlpha: 0,
+                opacity: 0,
                 y: 100,
                 rotation: (i: number) => (i % 2 ? 3 : -3),
             });
@@ -132,7 +138,7 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
                 once: true,
                 onEnter: (batch) => {
                     gsap.to(batch, {
-                        autoAlpha: 1,
+                        opacity: 1,
                         y: 0,
                         rotation: 0,
                         duration: 1,
@@ -141,7 +147,9 @@ const imagenes = import.meta.glob<{ default: ImageMetadata }>(
                     });
 
                     gsap.to(
-                        batch.flatMap((card) => [...card.querySelectorAll('li')]),
+                        batch.flatMap((card) => [
+                            ...card.querySelectorAll('li'),
+                        ]),
                         {
                             scale: 1,
                             duration: 0.5,

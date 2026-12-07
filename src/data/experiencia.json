@@ -4,35 +4,22 @@
         "cargo": "Desarrollador de .NET MAUI",
         "empresa": "Global Dynamics SRL",
         "descripcion": "<strong>Colaboré en el desarrollo</strong> de una solución móvil para optimizar procesos comerciales. Participé en la creación de interfaces y en la <strong>lógica interna</strong>, integrando módulos de <strong>gestión de inventarios y saldos</strong> que mejoraron la eficiencia operativa del usuario final.",
-        "color": "#f8f9fa",
-        "colorTexto": "#1a1a1a",
-        "colorBoton": "#b8a9fa",
-        "colorActivo": "#b8a9fa",
-        "link": false,
-        "url": "#"
+        "colorActivo": "#b8a9fa"
     },
     {
         "fecha": "Jul 2025 - Nov 2025",
         "cargo": "Desarrollador Web y Diseñador de identidad",
         "empresa": "Synerbio",
         "descripcion": "Diseñé la <strong>identidad visual</strong> y construí el sitio bilingüe de Synerbio, una empresa de comercio exterior de insumos médicos, para que clínicas y hospitales <strong>consulten el catálogo</strong> y le escriban por formulario o WhatsApp.",
-        "color": "#f8f9fa",
-        "colorTexto": "#1a1a1a",
-        "colorBoton": "#b8a9fa",
         "colorActivo": "#bbfda3",
-        "link": true,
         "url": "https://www.synerbio.us/es/"
     },
     {
-        "fecha": "Nov 2025 - Mar 2026",
+        "fecha": "Jul 2025 - Actualidad",
         "cargo": "Desarrollador Web",
         "empresa": "Ethigy",
-        "descripcion": "Diseñé y construí el sitio de Ethigy, una empresa de servicios IT, para presentar sus <strong>servicios y metodología</strong> y recibir consultas. Sumé un <strong>globo interactivo</strong> que le da identidad y logré <strong>100/100 en Lighthouse</strong>.",
-        "color": "#f8f9fa",
-        "colorTexto": "#1a1a1a",
-        "colorBoton": "#b8a9fa",
+        "descripcion": "Diseñé y construí el sitio de Ethigy, una empresa de servicios IT, para presentar sus <strong>servicios y metodología</strong> y recibir consultas. Sumé un <strong>globo interactivo</strong> que le da identidad y logré <strong>100/100 en Lighthouse</strong>. Hoy me ocupo de su mantenimiento.",
         "colorActivo": "#ffa552",
-        "link": true,
         "url": "https://ethigy.com/es/"
     },
     {
@@ -40,11 +27,7 @@
         "cargo": "Desarrollador Front-end y Diseñador gráfico",
         "empresa": "Cirugía JF S.A.",
         "descripcion": "Mantengo el sitio institucional de Cirugía JF, donde llevé el rendimiento de <strong>86 a 100 en Lighthouse</strong>, y diseño las <strong>publicaciones de sus redes sociales</strong> con una <strong>línea gráfica unificada</strong>.",
-        "color": "#f8f9fa",
-        "colorTexto": "#1a1a1a",
-        "colorBoton": "#b8a9fa",
         "colorActivo": "#74b9ff",
-        "link": true,
         "url": "https://www.cjf.ar/"
     }
 ]

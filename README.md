@@ -44,8 +44,8 @@ En local, el formulario y el endpoint usan las claves de prueba de Turnstile, as
 
 ### Variables de entorno
 
-| Variable                    | Uso                                                |
-| :-------------------------- | :------------------------------------------------- |
-| `RESEND_API_KEY`            | Envío de mails desde `contacto@franszdev.com`      |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Clave pública del widget (se lee en el build)      |
-| `TURNSTILE_SECRET_KEY`      | Verificación del token en el endpoint              |
+| Variable                    | Uso                                           |
+| :-------------------------- | :-------------------------------------------- |
+| `RESEND_API_KEY`            | Envío de mails desde `contacto@franszdev.com` |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Clave pública del widget (se lee en el build) |
+| `TURNSTILE_SECRET_KEY`      | Verificación del token en el endpoint         |

@@ -9,7 +9,6 @@ const tecnologias = [
     'JAVASCRIPT',
     'TYPESCRIPT',
     'GSAP',
-    'LENIS',
 ];
 
 const COPIAS = 6;
@@ -78,7 +77,10 @@ const copias = Array.from({ length: COPIAS }, () => tecnologias);
 
     if (marquee) {
         new IntersectionObserver(([entrada]) => {
-            marquee.classList.toggle('marquee-pausado', !entrada.isIntersecting);
+            marquee.classList.toggle(
+                'marquee-pausado',
+                !entrada.isIntersecting
+            );
         }).observe(marquee);
     }
 </script>

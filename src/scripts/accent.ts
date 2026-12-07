@@ -52,7 +52,7 @@ const actualizar = () => {
 
         if (punto < caja.top - anticipo || punto >= caja.bottom) continue;
 
-        const { accent, accentText } = seccion.dataset;
+        const { accent } = seccion.dataset;
         if (!accent || seccion === seccionActual) return;
 
         seccionActual = seccion;

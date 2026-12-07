@@ -2,6 +2,7 @@
     {
         "categoria": "Colegio",
         "nombre": "Colegio Thomas Jefferson",
+        "fecha": "Ago 2026 - Oct 2026",
         "descripcion": "El Colegio Thomas Jefferson, de Temperley, necesitaba una web nueva. Diseñé el sitio en Figma, lo desarrollé y pasé la <strong>inscripción a online</strong>: la familia completa la ficha y adjunta el comprobante de pago. Además, el colegio <strong>elige los reels de Instagram</strong> de la portada desde un <strong>panel propio</strong>.",
         "imagen": "ColegioThomasJefferson.png",
         "tecnologias": ["Astro", "Cloudflare Workers", "Resend", "Figma"],
@@ -10,6 +11,7 @@
     {
         "categoria": "Arquitectura y construcción",
         "nombre": "SOMMA",
+        "fecha": "Jun 2026 - Oct 2026",
         "descripcion": "SOMMA construye locales comerciales para marcas como Carrefour, Cetrogar y Avalian, y necesitaba renovar su web sin cambiar de hosting. Diseñé y desarrollé un sitio con sus <strong>11 obras con ficha y galería</strong>, y adapté el formulario de contacto para que funcione en <strong>el servidor que ya pagaban</strong>.",
         "imagen": "Somma.png",
         "tecnologias": ["Astro", "TypeScript", "Tailwind", "GSAP"],
@@ -18,6 +20,7 @@
     {
         "categoria": "Agencia de marketing",
         "nombre": "Dalú",
+        "fecha": "Abr 2026 - Jun 2026",
         "descripcion": "Dalú es un estudio de marketing y producción audiovisual de Málaga que necesitaba su primera web. Diseñé su sitio y lo desarrollé con <strong>animaciones que acompañan el scroll</strong> y un formulario que <strong>responde al instante</strong> con un mail de la marca. Además, sus campañas de Google y Meta <strong>saben qué anuncio trajo cada consulta</strong>.",
         "imagen": "Dalú.png",
         "tecnologias": ["Astro", "TypeScript", "Tailwind", "GSAP"],
@@ -26,6 +29,7 @@
     {
         "categoria": "Turismo rural",
         "nombre": "Villa Huertecilla",
+        "fecha": "Abr 2026 - May 2026",
         "descripcion": "Villa Huertecilla es una casa rural para 7 personas en Málaga que necesitaba presencia online y ordenar mejor sus reservas. Hice el diseño y el desarrollo del sitio, con un <strong>calendario conectado a su Google Calendar</strong>: los huéspedes ven los días ocupados y mandan la consulta <strong>con las fechas por WhatsApp</strong>. Con su agenda al día, <strong>la web se actualiza sola</strong>.",
         "imagen": "VillaHuertecilla.png",
         "tecnologias": ["Astro", "TypeScript", "Tailwind", "Google Calendar"],
@@ -34,6 +38,7 @@
     {
         "categoria": "Colección NFT",
         "nombre": "Primal Cult",
+        "fecha": "Mar 2026 - Actualidad",
         "descripcion": "Primal Cult es una colección de 2.712 NFTs que buscaba darles a sus dueños motivos para volver. Empecé rescatando su editor de personajes y terminé <strong>rediseñando y unificando toda su web</strong>: hoy cada dueño personaliza su personaje, <strong>el cambio aparece en su billetera</strong> y el equipo suma <strong>una nueva fuente de ingresos</strong>.",
         "imagen": "PrimalCult.png",
         "tecnologias": ["Astro", "React", "Node.js", "Web3"],
@@ -42,6 +47,7 @@
     {
         "categoria": "Tienda online",
         "nombre": "B&B Kicks",
+        "fecha": "Feb 2026 - Mar 2026",
         "descripcion": "B&B Kicks, una tienda de sneakers y streetwear de Buenos Aires, necesitaba vender su stock y tomar encargos de lo que no tiene. Diseñé y desarrollé la tienda con un <strong>panel de administración propio</strong>: el dueño carga fotos, talles y precios, y cada pedido le llega <strong>ordenado a su WhatsApp</strong>.",
         "imagen": "B&BKicks.png",
         "tecnologias": ["Astro", "React", "Tailwind", "Supabase"],

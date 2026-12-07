@@ -16,10 +16,18 @@ const letras = text.split('').map((letra) => (letra === ' ' ? ' ' : letra));
     <span class="sr-only">{text}</span>
     <span class="relative flex" aria-hidden="true">
         <span class="first-text flex">
-            {letras.map((letra) => <span class="letter inline-block">{letra}</span>)}
+            {
+                letras.map((letra) => (
+                    <span class="letter inline-block">{letra}</span>
+                ))
+            }
         </span>
         <span class="second-text absolute inset-0 flex">
-            {letras.map((letra) => <span class="letter inline-block">{letra}</span>)}
+            {
+                letras.map((letra) => (
+                    <span class="letter inline-block">{letra}</span>
+                ))
+            }
         </span>
     </span>
 </span>

@@ -95,20 +95,20 @@ import foto from '@/assets/francisco-jarusz.png';
             })
                 .fromTo(
                     foto,
-                    { autoAlpha: 0, x: -120, rotation: -4 },
-                    { autoAlpha: 1, x: 0, rotation: 0 }
+                    { opacity: 0, x: -120, rotation: -4 },
+                    { opacity: 1, x: 0, rotation: 0 }
                 )
                 .fromTo(
                     texto,
-                    { autoAlpha: 0, x: 120, rotation: 4 },
-                    { autoAlpha: 1, x: 0, rotation: 0 },
+                    { opacity: 0, x: 120, rotation: 4 },
+                    { opacity: 1, x: 0, rotation: 0 },
                     '<0.12'
                 )
                 .fromTo(
                     texto.querySelectorAll('p'),
-                    { autoAlpha: 0, y: 24 },
+                    { opacity: 0, y: 24 },
                     {
-                        autoAlpha: 1,
+                        opacity: 1,
                         y: 0,
                         duration: 0.6,
                         ease: 'power3.out',

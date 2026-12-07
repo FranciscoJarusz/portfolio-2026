@@ -1,7 +1,6 @@
 ---
 import IconoRed from '@/components/ui/IconoRed.astro';
 
-// TODO: reemplazar por el número real (código de país + área, sin "+", espacios ni el 15)
 const numero = '541154595247';
 const mensaje =
     'Hola Francisco! Vi tu portfolio y quería consultarte por un proyecto.';
@@ -13,10 +12,25 @@ const href = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Escribime por WhatsApp"
-    class="group fixed right-(--gutter) bottom-4 z-40 grid size-14 place-items-center rounded-button border-2 border-black bg-yellow bg-clip-padding text-black shadow-brutal-sm transition-all duration-300 hover:scale-102 active:scale-97 active:shadow-none lg:bottom-6 lg:size-16"
+    data-whatsapp
+    class="group fixed right-(--gutter) bottom-4 z-40 grid size-14 place-items-center rounded-button border-2 border-black bg-yellow bg-clip-padding text-black shadow-brutal-sm transition-all duration-300 hover:scale-102 active:scale-97 active:shadow-none lg:bottom-6 lg:size-16 data-oculto:invisible data-oculto:opacity-0 motion-safe:data-oculto:translate-y-3"
 >
     <IconoRed
         nombre="whatsapp"
         class="size-7 transition-transform duration-300 lg:size-8"
     />
 </a>
+
+<script>
+    const boton = document.querySelector<HTMLElement>('[data-whatsapp]');
+    const contacto = document.getElementById('contacto');
+
+    if (boton && contacto) {
+        new IntersectionObserver(
+            ([entrada]) => {
+                boton.toggleAttribute('data-oculto', entrada.isIntersecting);
+            },
+            { rootMargin: '0px 0px -25% 0px' }
+        ).observe(contacto);
+    }
+</script>
