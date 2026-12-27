@@ -397,13 +397,24 @@ const campos = [
             return valido;
         };
 
+        const REVISAR = 'Revisá los campos marcados';
+
+        const quitarAviso = () => {
+            if (estado.textContent !== REVISAR) return;
+            if (campos.some((c) => c.getAttribute('aria-invalid') === 'true'))
+                return;
+            estado.classList.add('hidden');
+        };
+
         for (const campo of campos) {
-            campo.addEventListener('blur', () =>
-                validar(campo, intentoDeEnvio)
-            );
+            campo.addEventListener('blur', () => {
+                validar(campo, intentoDeEnvio);
+                quitarAviso();
+            });
             campo.addEventListener('input', () => {
-                if (campo.getAttribute('aria-invalid') === 'true')
-                    validar(campo, intentoDeEnvio);
+                if (campo.getAttribute('aria-invalid') !== 'true') return;
+                validar(campo, intentoDeEnvio);
+                quitarAviso();
             });
         }
 
@@ -411,8 +422,10 @@ const campos = [
             e.preventDefault();
             intentoDeEnvio = true;
 
-            if (!campos.map((c) => validar(c, true)).every(Boolean)) {
-                mostrarEstado('Revisá los campos marcados', false);
+            const invalidos = campos.filter((c) => !validar(c, true));
+            if (invalidos.length) {
+                mostrarEstado(REVISAR, false);
+                invalidos[0].focus();
                 return;
             }
 
@@ -461,6 +474,7 @@ const campos = [
                 if (!res.ok) throw new Error(String(res.status));
 
                 form.reset();
+                intentoDeEnvio = false;
                 mostrarEstado('¡Listo! Te respondo a la brevedad', true);
             } catch {
                 mostrarEstado('No se pudo enviar. Escribime por mail', false);

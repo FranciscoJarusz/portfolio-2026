@@ -189,6 +189,32 @@ import experiencia from '@/data/experiencia.json';
             display: none;
         }
     }
+
+    /* Notebooks: tarjetas más compactas para que entren enteras en pantallas bajas */
+    @media (width >= 64rem) and (height < 48rem) {
+        [data-timeline-stem] {
+            height: 1.5rem;
+        }
+
+        [data-pos='arriba'] > div {
+            bottom: calc(50% + 1.5rem);
+        }
+
+        [data-pos='abajo'] > div {
+            top: calc(50% + 1.5rem);
+        }
+
+        [data-timeline-card] {
+            gap: 0.625rem;
+            padding: 1.25rem;
+        }
+
+        [data-timeline-card] h3 {
+            max-width: none;
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+    }
 </style>
 <script>
     import gsap from 'gsap';

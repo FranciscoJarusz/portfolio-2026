@@ -60,10 +60,11 @@ document.addEventListener('click', (event) => {
         offset: getHeaderOffset(destino),
         immediate: reducido,
     });
+    history.replaceState({ scroll: window.scrollY }, '');
     history.pushState(null, '', url.hash);
 });
 
-window.addEventListener('load', () => {
+const irAlHash = () => {
     if (!window.location.hash) return;
     const target = document.querySelector<HTMLElement>(window.location.hash);
     if (!target) return;
@@ -72,4 +73,14 @@ window.addEventListener('load', () => {
         offset: getHeaderOffset(destino),
         immediate: true,
     });
+};
+
+window.addEventListener('load', irAlHash);
+
+window.addEventListener('popstate', (event) => {
+    const scroll = event.state?.scroll;
+
+    if (typeof scroll === 'number') lenis.scrollTo(scroll, { immediate: true });
+    else if (window.location.hash) irAlHash();
+    else lenis.scrollTo(0, { immediate: true });
 });
