@@ -221,6 +221,7 @@ import experiencia from '@/data/experiencia.json';
     import ScrollTrigger from 'gsap/ScrollTrigger';
     import lenis from '@/scripts/lenis';
     import { animarTitulo } from '@/scripts/titulo';
+    import { aparecer } from '@/scripts/aparecer';
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -534,12 +535,9 @@ import experiencia from '@/data/experiencia.json';
                                 ease: 'none',
                                 transformOrigin: 'left',
                             }
-                        )
-                        .fromTo(
-                            card,
-                            { opacity: 0 },
-                            { opacity: 1, duration: 0.4, ease: 'power2.out' }
                         );
+
+                    aparecer([card]);
                 });
             }, section);
         };
