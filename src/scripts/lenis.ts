@@ -42,13 +42,24 @@ document.addEventListener('click', (event) => {
         return;
 
     const anchor = (event.target as Element | null)?.closest?.(
-        'a[href*="#"]'
+        'a[href*="#"], a[href="/"]'
     ) as HTMLAnchorElement | null | undefined;
     if (!anchor || anchor.target === '_blank') return;
 
     const url = new URL(anchor.href, window.location.href);
     if (url.origin !== window.location.origin) return;
     if (url.pathname !== window.location.pathname) return;
+
+    if (anchor.getAttribute('href') === '/') {
+        event.preventDefault();
+        if (window.location.hash) {
+            history.replaceState({ scroll: window.scrollY }, '');
+            history.pushState(null, '', '/');
+        }
+        lenis.scrollTo(0, { immediate: reducido });
+        return;
+    }
+
     if (!url.hash || url.hash === '#') return;
 
     const target = document.querySelector<HTMLElement>(url.hash);

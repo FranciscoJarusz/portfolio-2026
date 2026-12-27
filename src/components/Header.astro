@@ -180,7 +180,7 @@ import RollText from '@/components/ui/RollText.astro';
         abrir(!header?.hasAttribute('data-open'))
     );
 
-    menu?.addEventListener('click', (evento) => {
+    header?.addEventListener('click', (evento) => {
         if ((evento.target as HTMLElement).closest('a')) abrir(false);
     });
 
