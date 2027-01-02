@@ -6,7 +6,7 @@
         class="px-(--gutter) flex flex-row justify-between items-center uppercase text-xs max-md:flex-col max-md:gap-2 max-md:text-center"
     >
         <p>Disponible para nuevos proyectos</p>
-        <p>© {new Date().getFullYear()} Francisco Jarusz - Fransz</p>
+        <p>© <span id="year">{new Date().getFullYear()}</span> Francisco Jarusz - Fransz</p>
         <p>Buenos Aires, Argentina</p>
     </div>
     <a href="/">
@@ -19,3 +19,8 @@
         />
     </a>
 </footer>
+
+<script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = String(new Date().getFullYear());
+</script>
